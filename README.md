@@ -1,6 +1,6 @@
 # TRAMT · Chinese–English–Russian Terminology Corpus
 
-**[Browse the 395 trilingual entries](data/terms.tsv)** · [Source documents](data/sources.json) · [Aligned example index](data/contexts.jsonl) · [Test segment index](data/segments.jsonl)
+**[Browse the 395 trilingual terms](data/terms.tsv)** · **[Read the aligned examples and reference translations](https://github.com/yazhan123456/tramt-terminology-corpus-full)** · [Download the full corpus](https://github.com/yazhan123456/tramt-terminology-corpus-full/archive/refs/heads/main.zip)
 
 How much does a translation model gain from seeing a term in use? This corpus was curated to compare a bilingual term pair, the same pair with a short bilingual example, and the same pair with a longer passage. The Chinese entries support translation into both Russian and English. Each entry links to its specific source and aligned examples.
 
@@ -20,7 +20,7 @@ The benchmark includes 130 segments from the report to the 20th National Congres
 | --- | --- | --- | --- |
 | `ramt:0142` | 区域协调发展战略 | coordinated regional development strategy | стратегии согласованного развития регионов |
 
-Look up `ramt:0142` in the terminology table. Its `context_id`, `third_plenum_20th_2024:regional`, points to the Chinese, English and Russian spans for both example lengths. Both lengths use the same source document. The Russian column preserves the recorded word form, including inflection. This matters when comparing a term entry with how a model fits it into a new sentence.
+Open the [worked example in the full corpus](https://github.com/yazhan123456/tramt-terminology-corpus-full#exploring-one-entry) to see this expression in context in all three languages. Its `context_id`, `third_plenum_20th_2024:regional`, links back to the [source spans](data/contexts.jsonl) for both example lengths. Both lengths use the same source document. The Russian column preserves the recorded word form, including inflection. This matters when comparing a term entry with how a model fits it into a new sentence.
 
 ## Fields that affect interpretation
 
@@ -28,14 +28,14 @@ Look up `ramt:0142` in the terminology table. Its `context_id`, `third_plenum_20
 - **Source spans.** Each `[start,end]` pair indexes Unicode characters in the corresponding UTF-8 snapshot after newline normalization. Counting starts at zero and excludes the end position. Each test span belongs to one language. Multiple spans are joined with a newline unless the record specifies exact separators in `joiners`. Segment IDs are stable identifiers, not row numbers.
 - **Paired evaluation.** The `score_set` field describes eligibility in the original four-model, five-condition analysis. The 158 `lexical_and_comet` segments and 14 `lexical_only` segments form the 172-segment common set for BLEU, chrF and TER. COMET uses the 158-segment subset. The other 26 segments remain indexed as `outside_paired_set`. These labels describe scoring coverage, not translation quality.
 
-## Restoring the passages
+## Reproducing the passages from source editions
 
-The downloadable index includes curated term forms and source locations. The full example texts and the reference translations remain with their source editions. The source register lists a SHA-256 digest for every language edition and the publication links recorded in the archive where available. A publication page can differ in layout from the exact plain-text snapshot.
+The [full-text repository](https://github.com/yazhan123456/tramt-terminology-corpus-full) provides the aligned examples and reference translations ready to use. To reproduce the extractions independently, the [source register](data/sources.json) lists a SHA-256 digest for every language edition and the publication links recorded in the archive where available. A publication page can differ in layout from the exact plain-text snapshot.
 
-If you have the matching snapshots, arrange them as `snapshots/<doc_id>/zh.txt`, `en.txt` and `ru.txt` under each document directory. Then run this command with Python 3.8 or later from the repository root.
+Place the matching `zh.txt`, `en.txt` and `ru.txt` snapshots together in each `snapshots/<doc_id>/` directory. Then run this command with Python 3.8 or later from the repository root.
 
 ```sh
 python3 scripts/restore_texts.py snapshots ../tramt-restored-data
 ```
 
-The script verifies all 39 snapshots before writing. It restores the texts of all 291 contexts and 198 test segments and copies the term table and source register to a new directory. GitHub's term table is browsable without the snapshots. The source documents and their translations retain their respective rights. This repository does not grant a license to those texts.
+The script verifies all 39 snapshots, reconstructs the 291 contexts and 198 test segments, and writes them to a new directory alongside the term table and source register. The source documents and their translations retain their respective rights.
